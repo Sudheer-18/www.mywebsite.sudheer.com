@@ -1,34 +1,37 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, ExternalLink } from 'lucide-react';
+import { Award } from 'lucide-react';
+
+const certifications = [
+  {
+    title: 'Java IT Specialist',
+    issuer: 'Credly badge',
+    description: 'IT Specialist certification in Java programming.',
+    color: 'from-orange-500 to-red-600'
+  },
+  {
+    title: 'JavaScript IT Specialist',
+    issuer: 'Credly badge',
+    description: 'IT Specialist certification in JavaScript programming.',
+    color: 'from-yellow-500 to-amber-600'
+  },
+  {
+    title: 'Python Certification',
+    issuer: 'Cisco Networking Academy',
+    description: 'Python programming certification from Cisco Networking Academy.',
+    color: 'from-blue-500 to-indigo-600'
+  },
+  {
+    title: 'CCNA',
+    issuer: 'Cisco Networking Academy',
+    description: 'Cisco Certified Network Associate certification.',
+    color: 'from-green-500 to-teal-600'
+  }
+];
 
 const Certifications: React.FC = () => {
-  const certifications = [
-    {
-      title: 'Python IT Specialist',
-      issuer: 'Certiport',
-      description: 'Comprehensive certification covering Python programming fundamentals, data structures, and application development.',
-      color: 'from-blue-500 to-indigo-600',
-      year: '2024'
-    },
-    {
-      title: 'C++ Programming Certificate',
-      issuer: 'Cisco',
-      description: 'Advanced certification in C++ programming covering object-oriented programming, memory management, and advanced concepts.',
-      color: 'from-green-500 to-teal-600',
-      year: '2024'
-    },
-    {
-      title: 'Java Programming',
-      issuer: 'HackerRank',
-      description: 'Professional certification demonstrating proficiency in Java programming, algorithms, and software development practices.',
-      color: 'from-orange-500 to-red-600',
-      year: '2024'
-    }
-  ];
-
   return (
-    <section id="certifications" className="py-20 bg-white dark:bg-gray-900">
+    <section id="certifications" className="bg-white py-14 dark:bg-gray-900 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -37,16 +40,16 @@ const Certifications: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
             Certifications
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-gray-600 dark:text-gray-300 sm:text-lg">
             Professional certifications that validate my technical expertise and commitment to continuous learning
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
           {certifications.map((cert, index) => (
             <motion.div
               key={cert.title}
@@ -55,13 +58,13 @@ const Certifications: React.FC = () => {
               transition={{ duration: 0.8, delay: index * 0.2 }}
               viewport={{ once: true }}
               whileHover={{ y: -10, rotateY: 5 }}
-              className="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden perspective-1000"
+              className="group relative min-w-0 overflow-hidden rounded-2xl bg-white shadow-xl transition-all duration-300 hover:shadow-2xl dark:bg-gray-800"
             >
               {/* Background gradient */}
               <div className={`absolute inset-0 bg-gradient-to-br ${cert.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
               
               {/* Content */}
-              <div className="relative p-8">
+              <div className="relative p-5 sm:p-8">
                 <div className="flex items-start justify-between mb-6">
                   <motion.div
                     whileHover={{ rotate: 360 }}
@@ -71,11 +74,11 @@ const Certifications: React.FC = () => {
                     <Award size={24} />
                   </motion.div>
                   <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full">
-                    {cert.year}
+                    Earned
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                <h3 className="mb-2 break-words text-lg font-bold text-gray-900 dark:text-white sm:text-xl">
                   {cert.title}
                 </h3>
 
@@ -92,14 +95,6 @@ const Certifications: React.FC = () => {
                   {cert.description}
                 </p>
 
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`w-full flex items-center justify-center space-x-2 px-4 py-3 bg-gradient-to-r ${cert.color} text-white rounded-lg font-medium shadow-lg hover:shadow-xl transition-all duration-300`}
-                >
-                  <ExternalLink size={16} />
-                  <span>View Certificate</span>
-                </motion.button>
               </div>
 
               {/* Decorative elements */}
@@ -109,32 +104,6 @@ const Certifications: React.FC = () => {
           ))}
         </div>
 
-        {/* Call to action */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-              Continuous Learning
-            </h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
-              I'm always working on expanding my skill set and staying current with the latest technologies. 
-              Currently pursuing additional certifications in cloud computing and advanced web development.
-            </p>
-            <div className="flex justify-center space-x-4">
-              <span className="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">
-                AWS in Progress
-              </span>
-              <span className="px-4 py-2 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm font-medium">
-                Docker Certification
-              </span>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

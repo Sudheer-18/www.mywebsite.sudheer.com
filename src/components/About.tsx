@@ -1,10 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Mail, Phone } from 'lucide-react';
+import { useCodingStats } from '../context/useCodingStats';
+
+const formatStat = (value: number | undefined, loading: boolean): string =>
+  loading ? 'Loading…' : value === undefined ? '—' : new Intl.NumberFormat().format(value);
 
 const About: React.FC = () => {
+  const { profiles, loading } = useCodingStats();
+  const problemCount = profiles
+    .filter((profile) => profile.platform !== 'github')
+    .reduce((total, profile) => total + (profile.totalSolved ?? 0), 0);
+
   return (
-    <section id="about" className="py-20 bg-gray-50 dark:bg-gray-800">
+    <section id="about" className="bg-gray-50 py-14 dark:bg-gray-800 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -13,19 +22,19 @@ const About: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
             About Me
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto"
+        >
             <div className="space-y-6">
               <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                 I'm a passionate B.Tech student specializing in Electronics and Communication Engineering 
@@ -35,7 +44,7 @@ const About: React.FC = () => {
               <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                 With a strong foundation in multiple programming languages and frameworks, I enjoy 
                 creating innovative solutions and continuously learning new technologies. I've solved 
-                400+ problems on LeetCode and actively participate in coding competitions.
+                {' '}{formatStat(problemCount, loading)} problems across coding platforms and actively participate in coding competitions.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-6 mt-8">
@@ -80,39 +89,7 @@ const About: React.FC = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="relative z-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
-              <h3 className="text-2xl font-bold mb-6">Quick Facts</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span>LeetCode Problems</span>
-                  <span className="font-bold">400+</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>HackerRank Rating</span>
-                  <span className="font-bold">4 ⭐</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Internships</span>
-                  <span className="font-bold">3</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Certifications</span>
-                  <span className="font-bold">3+</span>
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl blur-xl opacity-20 transform scale-105"></div>
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

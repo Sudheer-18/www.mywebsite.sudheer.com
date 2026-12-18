@@ -31,7 +31,7 @@ const Experience: React.FC = () => {
   ];
 
   return (
-    <section id="experience" className="py-20 bg-gray-50 dark:bg-gray-800">
+    <section id="experience" className="bg-gray-50 py-14 dark:bg-gray-800 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -40,11 +40,11 @@ const Experience: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
             Experience
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-gray-600 dark:text-gray-300 sm:text-lg">
             My internship experiences that have shaped my technical skills and professional growth
           </p>
         </motion.div>
@@ -59,20 +59,20 @@ const Experience: React.FC = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className={`flex flex-col lg:flex-row items-center gap-8 ${
+              <div className={`flex flex-col items-stretch gap-4 lg:flex-row lg:items-center lg:gap-8 ${
                 index % 2 === 1 ? 'lg:flex-row-reverse' : ''
               }`}>
                 <div className="flex-1">
-                  <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300">
-                    <div className="flex items-start space-x-4">
-                      <div className={`p-3 rounded-xl bg-gradient-to-br ${internship.color} text-white`}>
+                  <div className="rounded-2xl bg-white p-5 shadow-xl transition-all duration-300 hover:shadow-2xl dark:bg-gray-900 sm:p-8">
+                    <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+                      <div className={`shrink-0 rounded-xl bg-gradient-to-br ${internship.color} p-3 text-white`}>
                         <internship.icon size={24} />
                       </div>
                       <div className="flex-1">
                         <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                           {internship.role}
                         </h3>
-                        <div className="flex items-center space-x-2 mb-4">
+                        <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1">
                           <Briefcase size={16} className="text-gray-500 dark:text-gray-400" />
                           <span className="text-gray-600 dark:text-gray-300 font-medium">
                             {internship.company}
@@ -90,10 +90,10 @@ const Experience: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="relative">
+                <div className="relative hidden lg:block">
                   <motion.div
                     whileHover={{ scale: 1.1 }}
-                    className={`w-16 h-16 rounded-full bg-gradient-to-br ${internship.color} flex items-center justify-center text-white shadow-lg`}
+                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${internship.color} text-white shadow-lg`}
                   >
                     <internship.icon size={24} />
                   </motion.div>
@@ -102,7 +102,7 @@ const Experience: React.FC = () => {
                   )}
                 </div>
 
-                <div className="flex-1 lg:opacity-0"></div>
+                <div className="hidden flex-1 lg:block lg:opacity-0"></div>
               </div>
             </motion.div>
           ))}

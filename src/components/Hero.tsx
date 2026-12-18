@@ -1,13 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, Github, Linkedin, ExternalLink, Code2 } from 'lucide-react';
+import { useCodingStats } from '../context/useCodingStats';
 
 const roles = ['B.Tech ECE Student', 'Full Stack Developer', 'Problem Solver', 'Tech Enthusiast'];
 
 const Hero: React.FC = () => {
+  const { profiles, loading } = useCodingStats();
   const [displayText, setDisplayText] = useState('');
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const problemsSolved = profiles
+    .filter((profile) => profile.platform !== 'github')
+    .reduce((total, profile) => total + (profile.totalSolved ?? 0), 0);
+  const githubCommits = profiles.find((profile) => profile.platform === 'github')?.totalCommits;
+  const formatStat = (value: number | undefined): string =>
+    loading ? '…' : value === undefined ? '—' : new Intl.NumberFormat().format(value);
 
   useEffect(() => {
     const currentRole = roles[currentRoleIndex];
@@ -55,7 +63,7 @@ const Hero: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-4"
+                className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-4"
               >
                 Sudheer{' '}
                 <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
@@ -88,7 +96,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex justify-center lg:justify-start space-x-6 mb-8"
+              className="flex justify-center gap-4 sm:justify-start sm:gap-6 mb-8"
             >
               {socialLinks.map((social) => (
                 <motion.a
@@ -112,7 +120,7 @@ const Hero: React.FC = () => {
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
               <motion.a
-                href="#contact"
+                href="/contact"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
@@ -120,13 +128,33 @@ const Hero: React.FC = () => {
                 Get In Touch
               </motion.a>
               <motion.a
-                href="#projects"
+                href="/projects"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 border-2 border-blue-600 text-blue-600 dark:text-blue-400 rounded-full font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300"
               >
                 View My Work
               </motion.a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.1 }}
+              className="grid grid-cols-3 gap-2 sm:gap-3 mt-8 sm:mt-10 max-w-xl mx-auto lg:mx-0"
+            >
+              <a href="/coding-stats" className="min-w-0 rounded-xl bg-white/80 p-3 text-center shadow dark:bg-gray-800/80 sm:p-4">
+                <span className="block break-words text-lg font-bold text-gray-900 dark:text-white sm:text-xl">{formatStat(problemsSolved)}</span>
+                <span className="text-[11px] text-gray-600 dark:text-gray-300 sm:text-xs">Problems solved</span>
+              </a>
+              <a href="/coding-stats" className="min-w-0 rounded-xl bg-white/80 p-3 text-center shadow dark:bg-gray-800/80 sm:p-4">
+                <span className="block break-words text-lg font-bold text-gray-900 dark:text-white sm:text-xl">{formatStat(githubCommits)}</span>
+                <span className="text-[11px] text-gray-600 dark:text-gray-300 sm:text-xs">GitHub commits</span>
+              </a>
+              <a href="/coding-stats" className="min-w-0 rounded-xl bg-white/80 p-3 text-center shadow dark:bg-gray-800/80 sm:p-4">
+                <span className="block break-words text-lg font-bold text-gray-900 dark:text-white sm:text-xl">{loading ? '…' : profiles.length}</span>
+                <span className="text-[11px] text-gray-600 dark:text-gray-300 sm:text-xs">Profiles</span>
+              </a>
             </motion.div>
           </div>
 
@@ -145,7 +173,7 @@ const Hero: React.FC = () => {
                 <img
                   src="/22P31A0424.png"
                   alt="Sudheer Kosireddi"
-                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-2xl shadow-2xl"
+                  className="h-64 w-64 object-cover rounded-2xl shadow-2xl sm:h-80 sm:w-80 lg:h-96 lg:w-96"
                 />
               </motion.div>
               

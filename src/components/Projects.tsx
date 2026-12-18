@@ -100,7 +100,7 @@ const Projects: React.FC = () => {
 
   
   return (
-    <section id="projects" className="py-20 bg-white dark:bg-gray-900">
+    <section id="projects" className="bg-white py-14 dark:bg-gray-900 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -109,16 +109,16 @@ const Projects: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
             Featured Projects
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-base text-gray-600 dark:text-gray-300 sm:text-lg">
             Here are some of my recent projects that showcase my skills in full-stack development
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -133,7 +133,7 @@ const Projects: React.FC = () => {
                 className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
               ></div>
 
-              <div className="p-8">
+              <div className="min-w-0 p-5 sm:p-8">
                 <div
                   className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${project.gradient} text-white mb-6`}
                 >
@@ -159,14 +159,14 @@ const Projects: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="flex space-x-4">
+                <div className="flex flex-wrap gap-3">
                   <motion.a
                     href={project.demoLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300"
+                    className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-3 py-2 font-medium text-white transition-all duration-300 hover:shadow-lg sm:px-4"
                   >
                     <ExternalLink size={16} />
                     <span>Demo</span>
@@ -178,7 +178,7 @@ const Projects: React.FC = () => {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="flex items-center space-x-2 px-4 py-2 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-300"
+                    className="flex items-center gap-2 rounded-lg border-2 border-gray-300 px-3 py-2 font-medium text-gray-700 transition-all duration-300 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 sm:px-4"
                   >
                     <Github size={16} />
                     <span>Code</span>

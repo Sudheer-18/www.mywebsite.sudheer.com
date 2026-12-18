@@ -35,7 +35,7 @@ const Footer: React.FC = () => {
             viewport={{ once: true }}
             className="text-gray-600 dark:text-gray-300 text-sm"
           >
-            © 2024 Sudheer Kosireddi. All rights reserved.
+            © {new Date().getFullYear()} Sudheer Kosireddi. All rights reserved.
           </motion.div>
         </div>
 
